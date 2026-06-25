@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USLS Bookstore — Order Confirmed</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="brand">
+            <span class="brand-mark">USLS</span>
+            <span class="brand-text">Bookstore</span>
+        </a>
+        <nav class="main-nav">
+            <a href="index.html">Catalog</a>
+            <a href="cart.html" class="cart-link">
+                Cart
+                <span class="cart-badge" id="cart-badge" style="display:none;"></span>
+            </a>
+        </nav>
+    </div>
+</header>
+<main class="page-content" id="content">
+    <p>Loading your order…</p>
+</main>
+<footer class="site-footer">
+    <p>&copy; <span id="year"></span> University of St. La Salle — Bookstore Ordering System</p>
+</footer>
+
+<script src="js/cart.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const params = new URLSearchParams(window.location.search);
+const orderId = params.get('order_id');
+
+async function loadOrder() {
+    const content = document.getElementById('content');
+    if (!orderId) {
+        window.location.href = 'index.html';
+        return;
+    }
+
+    const res = await fetch(`/api/get-order?order_id=${orderId}`);
+    const data = await res.json();
+
+    if (!res.ok) {
+        content.innerHTML = `<div class="alert alert-error">Could not find that order.</div>`;
+        return;
+    }
+
+    const order = data.order;
+    const items = data.items;
+    const rows = items.map(item => `
+        <tr><td>${escapeHtml(item.product_name)}</td><td>${item.quantity}</td><td>${money(item.subtotal)}</td></tr>
+    `).join('');
+
+    content.innerHTML = `
+        <div class="confirmation-stamp">
+            <div class="stamp-circle">CONFIRMED</div>
+            <p class="page-subtitle">Thank you, ${escapeHtml(order.student_name)}</p>
+            <div class="order-number">Order No. #${String(order.order_id).padStart(5, '0')}</div>
+        </div>
+        <div class="form-card" style="margin: 0 auto;">
+            <table class="cart-table">
+                <thead><tr><th>Item</th><th>Qty</th><th>Subtotal</th></tr></thead>
+                <tbody>${rows}</tbody>
+            </table>
+            <div class="summary-row total">
+                <span>Total</span>
+                <span>${money(order.total_amount)}</span>
+            </div>
+            <p style="font-family:'Futura','Trebuchet MS',sans-serif; font-size:0.85rem; color:var(--ink-soft); margin-top:18px;">
+                ${order.fulfillment === 'pickup'
+                    ? 'Please present your student ID at the bookstore counter when picking up this order.'
+                    : 'Your order will be delivered to: ' + escapeHtml(order.delivery_address || '')}
+            </p>
+            <a href="index.html" class="btn btn-outline btn-block" style="display:block; text-align:center; margin-top:18px;">Back to Catalog</a>
+        </div>
+    `;
+}
+
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str ?? '';
+    return div.innerHTML;
+}
+
+loadOrder();
+</script>
+</body>
+</html>

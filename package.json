@@ -1,0 +1,8 @@
+{
+  "name": "usls-bookstore-netlify",
+  "version": "1.0.0",
+  "description": "USLS Bookstore student ordering system - Netlify Functions + Supabase",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  }
+}

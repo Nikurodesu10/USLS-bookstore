@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USLS Bookstore — Cart</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="brand">
+            <span class="brand-mark">USLS</span>
+            <span class="brand-text">Bookstore</span>
+        </a>
+        <nav class="main-nav">
+            <a href="index.html">Catalog</a>
+            <a href="cart.html" class="cart-link">
+                Cart
+                <span class="cart-badge" id="cart-badge" style="display:none;"></span>
+            </a>
+        </nav>
+    </div>
+</header>
+<main class="page-content">
+    <h1 class="page-title">Your Cart</h1>
+    <p class="page-subtitle">Review your items before checking out</p>
+    <div id="cart-content"></div>
+</main>
+<footer class="site-footer">
+    <p>&copy; <span id="year"></span> University of St. La Salle — Bookstore Ordering System</p>
+</footer>
+
+<script src="js/cart.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+function render() {
+    const cart = getCart();
+    const items = Object.values(cart);
+    const wrap = document.getElementById('cart-content');
+
+    if (items.length === 0) {
+        wrap.innerHTML = `<div class="alert alert-empty">Your cart is empty. <a href="index.html">Browse the catalog</a> to add items.</div>`;
+        return;
+    }
+
+    let rows = items.map(item => `
+        <tr>
+            <td>${escapeHtml(item.name)}</td>
+            <td>${money(item.price)}</td>
+            <td><input type="number" class="qty-edit" data-id="${item.product_id}" value="${item.quantity}" min="0" style="width:64px;"></td>
+            <td>${money(item.price * item.quantity)}</td>
+            <td><button class="remove-link remove-btn" data-id="${item.product_id}" style="background:none;border:none;cursor:pointer;">Remove</button></td>
+        </tr>
+    `).join('');
+
+    wrap.innerHTML = `
+        <table class="cart-table">
+            <thead><tr><th>Item</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+            <tbody>${rows}</tbody>
+        </table>
+        <div class="cart-summary">
+            <div class="summary-box">
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="cart-total">${money(cartTotal())}</span>
+                </div>
+                <a href="checkout.html" class="btn btn-gold btn-block" style="display:block;margin-top:14px;text-align:center;">Proceed to Checkout</a>
+            </div>
+        </div>
+    `;
+
+    wrap.querySelectorAll('.qty-edit').forEach(input => {
+        input.addEventListener('change', () => {
+            setQuantity(parseInt(input.dataset.id, 10), parseInt(input.value, 10) || 0);
+            render();
+        });
+    });
+    wrap.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            removeFromCart(parseInt(btn.dataset.id, 10));
+            render();
+        });
+    });
+}
+
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+render();
+</script>
+</body>
+</html>

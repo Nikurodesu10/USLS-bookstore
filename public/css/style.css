@@ -1,0 +1,315 @@
+:root {
+    --green-deep: #1c3d2e;
+    --green-mid: #2f5d44;
+    --gold: #c79a3e;
+    --paper: #f7f3e9;
+    --paper-card: #fffdf8;
+    --ink: #20231f;
+    --ink-soft: #5b6259;
+    --line: #d8cfb8;
+    --danger: #a13c2f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Georgia", "Iowan Old Style", serif;
+    background: var(--paper);
+    color: var(--ink);
+    background-image:
+        repeating-linear-gradient(transparent 0, transparent 31px, var(--line) 32px);
+    background-size: 100% 32px;
+}
+
+a { color: var(--green-mid); text-decoration: none; }
+
+.site-header {
+    background: var(--green-deep);
+    border-bottom: 4px solid var(--gold);
+}
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: #fff;
+}
+.brand-mark {
+    font-family: "Futura", "Trebuchet MS", sans-serif;
+    letter-spacing: 0.12em;
+    background: var(--gold);
+    color: var(--green-deep);
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+.brand-text {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+.main-nav {
+    display: flex;
+    gap: 24px;
+    font-family: "Futura", "Trebuchet MS", sans-serif;
+    font-size: 0.95rem;
+}
+.main-nav a { color: #f3eddc; position: relative; }
+.cart-link { display: inline-flex; align-items: center; gap: 6px; }
+.cart-badge {
+    background: var(--gold);
+    color: var(--green-deep);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 10px;
+}
+
+.page-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 24px 64px;
+    min-height: 60vh;
+}
+
+.page-title {
+    font-size: 2rem;
+    margin: 0 0 4px;
+    color: var(--green-deep);
+}
+.page-subtitle {
+    font-family: "Futura", "Trebuchet MS", sans-serif;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+.category-filter {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    font-family: "Futura", "Trebuchet MS", sans-serif;
+    font-size: 0.85rem;
+}
+.category-filter a {
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    border-radius: 16px;
+    color: var(--ink-soft);
+    background: var(--paper-card);
+}
+.category-filter a.active {
+    background: var(--green-deep);
+    color: #fff;
+    border-color: var(--green-deep);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 22px;
+}
+.product-card {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 3px 0 rgba(28,61,46,0.05);
+}
+.product-thumb {
+    height: 120px;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+    border-radius: 3px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-family: "Futura", "Trebuchet MS", sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.product-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+.product-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+}
+.product-desc {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    flex-grow: 1;
+    margin-bottom: 12px;
+}
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Futura", "Trebuchet MS", sans-serif;
+    margin-bottom: 12px;
+}
+.price-tag {
+    font-weight: 700;
+    color: var(--green-deep);
+    font-size: 1.05rem;
+}
+.stock-note { font-size: 0.75rem; color: var(--ink-soft); }
+.stock-note.low { color: var(--danger); }
+
+.btn {
+    font-family: "Futura", "Trebuchet MS", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 3px;
+    padding: 10px 16px;
+    cursor: pointer;
+    text-align: center;
+    letter-spacing: 0.02em;
+}
+.btn-primary { background: var(--green-deep); color: #fff; }
+.btn-primary:hover { background: var(--green-mid); }
+.btn-gold { background: var(--gold); color: var(--green-deep); }
+.btn-outline { background: transparent; border: 1px solid var(--green-deep); color: var(--green-deep); }
+.btn-block { width: 100%; }
+.btn:disabled { background: var(--line); color: var(--ink-soft); cursor: not-allowed; }
+
+.qty-form { display: flex; gap: 8px; }
+.qty-form input[type=number] {
+    width: 56px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 8px 6px;
+    font-family: inherit;
+}
+
+.cart-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+.cart-table th {
+    text-align: left;
+    font-family: "Futura", "Trebuchet MS", sans-serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    border-bottom: 2px solid var(--green-deep);
+    padding: 8px 10px;
+}
+.cart-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-card);
+}
+.cart-table tr:hover td { background: #fbf8f0; }
+.remove-link { color: var(--danger); font-family: "Futura", "Trebuchet MS", sans-serif; font-size: 0.8rem; }
+
+.cart-summary {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+.summary-box {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 20px;
+    width: 280px;
+}
+.summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
+.summary-row.total { font-weight: 700; font-size: 1.1rem; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; color: var(--green-deep); }
+
+.form-card {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 28px;
+    max-width: 560px;
+}
+.form-group { margin-bottom: 18px; }
+.form-group label {
+    display: block;
+    font-family: "Futura", "Trebuchet MS", sans-serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+}
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #fff;
+}
+.form-row { display: flex; gap: 16px; }
+.form-row .form-group { flex: 1; }
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    font-family: "Futura", "Trebuchet MS", sans-serif;
+}
+.alert-success { background: #e4efe0; border: 1px solid var(--green-mid); color: var(--green-deep); }
+.alert-error { background: #f5e3df; border: 1px solid var(--danger); color: var(--danger); }
+.alert-empty { background: #f1ede0; border: 1px solid var(--line); color: var(--ink-soft); }
+
+.confirmation-stamp {
+    text-align: center;
+    padding: 48px 24px;
+}
+.stamp-circle {
+    width: 110px;
+    height: 110px;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-family: "Futura", "Trebuchet MS", sans-serif;
+    color: var(--green-deep);
+    font-weight: 700;
+    transform: rotate(-8deg);
+}
+.order-number {
+    font-family: "Futura", "Trebuchet MS", sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+    color: var(--green-deep);
+    font-weight: 700;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 24px;
+    font-family: "Futura", "Trebuchet MS", sans-serif;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+}
+
+@media (max-width: 640px) {
+    .form-row { flex-direction: column; }
+    .cart-summary { justify-content: stretch; }
+    .summary-box { width: 100%; }
+    .header-inner { flex-direction: column; gap: 10px; }
+}

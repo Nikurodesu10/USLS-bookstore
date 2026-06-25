@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USLS Bookstore — Catalog</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="brand">
+            <span class="brand-mark">USLS</span>
+            <span class="brand-text">Bookstore</span>
+        </a>
+        <nav class="main-nav">
+            <a href="index.html">Catalog</a>
+            <a href="cart.html" class="cart-link">
+                Cart
+                <span class="cart-badge" id="cart-badge" style="display:none;"></span>
+            </a>
+        </nav>
+    </div>
+</header>
+<main class="page-content">
+    <h1 class="page-title">Bookstore Catalog</h1>
+    <p class="page-subtitle">Textbooks · Supplies · Uniforms · Merchandise</p>
+
+    <div id="added-alert" class="alert alert-success" style="display:none;">Item added to your cart.</div>
+
+    <div class="category-filter" id="category-filter">
+        <a href="index.html" data-cat="">All Items</a>
+    </div>
+
+    <div id="product-grid" class="product-grid">
+        <p>Loading catalog…</p>
+    </div>
+</main>
+<footer class="site-footer">
+    <p>&copy; <span id="year"></span> University of St. La Salle — Bookstore Ordering System</p>
+</footer>
+
+<script src="js/cart.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const params = new URLSearchParams(window.location.search);
+const activeCat = params.get('category') || '';
+
+async function loadCatalog() {
+    const url = activeCat ? `/api/get-products?category=${activeCat}` : '/api/get-products';
+    const res = await fetch(url);
+    const data = await res.json();
+
+    if (!res.ok) {
+        document.getElementById('product-grid').innerHTML = `<div class="alert alert-error">Could not load catalog: ${data.error || 'unknown error'}</div>`;
+        return;
+    }
+
+    renderCategories(data.categories);
+    renderProducts(data.products);
+}
+
+function renderCategories(categories) {
+    const wrap = document.getElementById('category-filter');
+    wrap.innerHTML = `<a href="index.html" class="${activeCat === '' ? 'active' : ''}">All Items</a>`;
+    categories.forEach(cat => {
+        const a = document.createElement('a');
+        a.href = `index.html?category=${cat.category_id}`;
+        a.textContent = cat.name;
+        if (String(cat.category_id) === activeCat) a.classList.add('active');
+        wrap.appendChild(a);
+    });
+}
+
+function renderProducts(products) {
+    const grid = document.getElementById('product-grid');
+    if (products.length === 0) {
+        grid.innerHTML = `<div class="alert alert-empty">No items found in this category right now.</div>`;
+        return;
+    }
+    grid.innerHTML = '';
+    products.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+            <div class="product-thumb">
+                ${p.image_path ? `<img src="${p.image_path}" alt="${escapeHtml(p.name)}">` : `<span>${escapeHtml(p.name)}</span>`}
+            </div>
+            <h3 class="product-name">${escapeHtml(p.name)}</h3>
+            <p class="product-desc">${escapeHtml(p.description || '')}</p>
+            <div class="product-meta">
+                <span class="price-tag">${money(p.price)}</span>
+                <span class="stock-note ${p.stock_quantity <= 5 ? 'low' : ''}">
+                    ${p.stock_quantity > 0 ? p.stock_quantity + ' in stock' : 'Out of stock'}
+                </span>
+            </div>
+            ${p.stock_quantity > 0 ? `
+                <div class="qty-form">
+                    <input type="number" class="qty-input" value="1" min="1" max="${p.stock_quantity}">
+                    <button class="btn btn-primary btn-block add-btn">Add to Cart</button>
+                </div>
+            ` : `<button class="btn btn-block" disabled>Out of Stock</button>`}
+        `;
+        if (p.stock_quantity > 0) {
+            const btn = card.querySelector('.add-btn');
+            const qtyInput = card.querySelector('.qty-input');
+            btn.addEventListener('click', () => {
+                const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+                addToCart(p, qty);
+                const alertBox = document.getElementById('added-alert');
+                alertBox.style.display = 'block';
+                setTimeout(() => alertBox.style.display = 'none', 2500);
+            });
+        }
+        grid.appendChild(card);
+    });
+}
+
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+loadCatalog();
+</script>
+</body>
+</html>
